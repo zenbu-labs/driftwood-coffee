@@ -1,0 +1,20 @@
+.checkout {
+  width: 380px;
+  padding: 28px;
+  border-radius: 14px;
+  overflow: hidden;
+}
+
+.actions {
+  display: flex;
+  gap: 12px;
+}
+
+.back {
+  width: 140px;
+}
+
+.pay {
+  width: 260px;
+  flex: none;
+}
