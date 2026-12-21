@@ -20,3 +20,19 @@ test("tax rate is cached per postal code and expires after a day", async () => {
     lookup.mock.restore();
   }
 });
+
+test("a failed lookup is retried on the next checkout instead of staying cached", async () => {
+  let calls = 0;
+  const lookup = mock.method(rates, "lookup", async () => {
+    calls++;
+    if (calls === 1) throw new Error("tax service unreachable");
+    return 0.08;
+  });
+  try {
+    await assert.rejects(taxFor(cart, { postalCode: "10001" }));
+    assert.equal(await taxFor(cart, { postalCode: "10001" }), 192);
+    assert.equal(lookup.mock.callCount(), 2);
+  } finally {
+    lookup.mock.restore();
+  }
+});
